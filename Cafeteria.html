@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería</title>
+
+<style>
+/* Estilos generales del cuerpo de la página */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff5f8;
+    color: #444;
+}
+
+/* Encabezado principal */
+header {
+    background-color: #e98caf;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Barra de navegación */
+nav {
+    background-color: #f8c5d7;
+    padding: 12px;
+    text-align: center;
+}
+
+/* Enlaces del menú de navegación */
+nav a {
+    color: #704052;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+/* Cambio de color al pasar el cursor sobre los enlaces */
+nav a:hover {
+    color: white;
+}
+
+/* Contenedor tipo tarjeta para cada sección */
+section {
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 900px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+/* Títulos de sección */
+h2 {
+    color: #d65d8b;
+}
+
+/* Estilos del carrusel de imágenes */
+.carrusel {
+    position: relative;
+    max-width: 900px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Diapositiva individual oculta por defecto */
+.diapositiva {
+    display: none;
+    position: relative;
+}
+
+/* Diapositiva visible */
+.diapositiva.activa {
+    display: block;
+}
+
+/* Ajuste de imagen dentro del carrusel */
+.diapositiva img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Texto descriptivo sobre cada imagen */
+.texto-carrusel {
+    background-color: rgba(233, 140, 175, 0.92);
+    color: white;
+    padding: 10px 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Botones de flecha izquierda y derecha del carrusel */
+.btn-carrusel {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background-color: rgba(214, 93, 139, 0.85);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-carrusel:hover {
+    background-color: #d65d8b;
+}
+
+.anterior {
+    left: 12px;
+}
+
+.siguiente {
+    right: 12px;
+}
+
+/* Contenedor de puntos indicadores */
+.indicadores {
+    text-align: center;
+    padding: 10px;
+    background-color: white;
+}
+
+/* Cada punto indicador del carrusel */
+.punto {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin: 0 4px;
+    background-color: #f8c5d7;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Punto activo */
+.punto.activo {
+    background-color: #d65d8b;
+}
+
+/* Estilo de los botones generales */
+button {
+    background-color: #e98caf;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* Efecto al pasar el cursor sobre los botones */
+button:hover {
+    background-color: #d65d8b;
+}
+
+/* Campos de texto y listas desplegables */
+input, select {
+    padding: 10px;
+    border: 1px solid #e7b3c6;
+    border-radius: 7px;
+    margin: 7px 0;
+}
+
+/* Tarjeta individual de cada alimento o bebida */
+.producto {
+    display: inline-block;
+    background-color: #fff0f5;
+    padding: 15px;
+    margin: 8px;
+    border-radius: 10px;
+    width: 210px;
+    vertical-align: top;
+}
+
+/* Tamaño del campo numérico para elegir cantidad */
+.producto input {
+    width: 45px;
+}
+
+/* Distribución vertical del formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Comprobante de turno (oculto hasta confirmar un pedido) */
+#ticket {
+    display: none;
+    background-color: #fff0f5;
+    border: 2px dashed #e98caf;
+    padding: 20px;
+    text-align: center;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+/* Número grande del turno dentro del comprobante */
+#ticket h1 {
+    color: #d65d8b;
+    font-size: 40px;
+}
+
+/* Tarjeta de cada pedido dentro del panel de turnos */
+.pedido {
+    background-color: #fff0f5;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+/* Pie de página */
+footer {
+    background-color: #e98caf;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Ajustes de diseño para pantallas pequeñas (celulares) */
+@media(max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .carrusel {
+        margin: 12px;
+    }
+
+    .diapositiva img {
+        height: 200px;
+    }
+
+    .producto {
+        width: auto;
+        display: block;
+    }
+
+    section {
+        margin: 12px;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Encabezado con el nombre del proyecto y eslogan -->
+<header>
+    <h1>Cafetería</h1>
+    <p>¡Tu receso sin filas!</p>
+</header>
+
+<!-- Enlaces internos para desplazarse a cada sección -->
+<nav>
+    <a href="#problema">Problema</a>
+    <a href="#menu">Menú</a>
+    <a href="#pedido">Realizar pedido</a>
+    <a href="#turnos">Turnos</a>
+</nav>
+
+<!-- Contenedor principal de toda la aplicación -->
+<main>
+
+    <!-- Carrusel de imágenes destacadas de la cafetería -->
+    <div class="carrusel">
+        <div class="diapositiva activa">
+            <img src="imagen1.jpg" alt="Alimentos frescos de la cafetería">
+            <div class="texto-carrusel">Alimentos frescos listos para tu receso</div>
+        </div>
+
+        <div class="diapositiva">
+            <img src="imagen2.jpg" alt="Bebidas y snacks escolares">
+            <div class="texto-carrusel">Bebidas refrescantes y snacks saludables</div>
+        </div>
+
+        <div class="diapositiva">
+            <img src="foto3.jpg" alt="Entrega rápida con turno">
+            <div class="texto-carrusel">Pide antes y recoge sin hacer filas</div>
+        </div>
+
+        <!-- Botones para avanzar o retroceder manualmente -->
+        <button type="button" class="btn-carrusel anterior" onclick="cambiarDiapositiva(-1)">&#10094;</button>
+        <button type="button" class="btn-carrusel siguiente" onclick="cambiarDiapositiva(1)">&#10095;</button>
+
+        <!-- Indicadores inferiores de cada imagen -->
+        <div class="indicadores">
+            <span class="punto activo" onclick="irADiapositiva(0)"></span>
+            <span class="punto" onclick="irADiapositiva(1)"></span>
+            <span class="punto" onclick="irADiapositiva(2)"></span>
+        </div>
+    </div>
+
+    <!-- Sección que explica el problema detectado y la propuesta del proyecto -->
+    <section id="problema">
+        <h2>¿Cuál es nuestro objetivo?</h2>
+
+        <p>
+            Por este tiempo que llevamos en la prepa mi compañera Yezabel y yo Fatima, nos hemos dado cuenta
+            que muchas veces se generan muchas filas al querer hacer algo básico para nosotras. Y esto,
+            siempre a muchos nos genera problemas.
+        </p>
+
+        <p>
+            Nuestra solución fue crear nuestro proyecto 
+            donde los estudiantes puedan consultar un menú y
+            ordenar su comida antes del receso.
+            Al confirmar el pedido, se genera un número de
+            turno para organizar la entrega. De esta
+            forma queremos reducir muchos problemas.
+        </p>
+    </section>
+
+    <!-- Sección con los pasos básicos para usar el sistema -->
+    <section>
+        <h2>¿Cómo funciona?</h2>
+
+        <p>1. Consulta el menú y elige tus alimentos.</p>
+        <p>2. Realiza tu pedido antes del receso.</p>
+        <p>3. Obtén tu turno.</p>
+        <p>4. Muestra tu turno y recoge tus alimentos.</p>
+    </section>
+
+    <!-- Catálogo de productos con precio y selector de cantidad (0 a 10) -->
+    <section id="menu">
+        <h2>Nuestro menú</h2>
+
+        <div class="producto">
+            <h3>Torta</h3>
+            <p>$40</p>
+            <input type="number" id="torta" min="0" max="10" value="0">
+        </div>
+
+        <div class="producto">
+            <h3>Hamburguesa</h3>
+            <p>$50</p>
+            <input type="number" id="hamburguesa" min="0" max="10" value="0">
+        </div>
+
+        <div class="producto">
+            <h3>Vaso de fruta picada</h3>
+            <p>$20</p>
+            <input type="number" id="fruta" min="0" max="10" value="0">
+        </div>
+
+        <div class="producto">
+            <h3>Galletas</h3>
+            <p>$20</p>
+            <input type="number" id="galletas" min="0" max="10" value="0">
+        </div>
+
+        <div class="producto">
+            <h3>Aguas de sabor</h3>
+            <p>$40</p>
+            <input type="number" id="agua" min="0" max="10" value="0">
+        </div>
+
+        <div class="producto">
+            <h3>Jugo</h3>
+            <p>$20</p>
+            <input type="number" id="jugo" min="0" max="10" value="0">
+        </div>
+    </section>
+
+    <!-- Formulario de pedido y área donde aparece el comprobante con el turno -->
+    <section id="pedido">
+        <h2>Realiza tu pedido</h2>
+
+        <form id="formulario">
+
+            <label for="nombre">Nombre del estudiante:</label>
+            <input type="text" id="nombre" required placeholder="Escribe tu nombre">
+
+            <label for="horario">Horario para recoger:</label>
+            <select id="horario" required>
+                <option value="">Selecciona un horario</option>
+                <option>Módulo - un módulo antes de receso</option>
+                <option>Receso - primeros 5 a 10 minutos</option>
+                <option>Receso - de 11 a 20 minutos</option>
+                <option>Módulo - uno o más módulos después de receso</option>
+            </select>
+
+            <!-- Muestra el importe acumulado según lo seleccionado en el menú -->
+            <h3 id="total">Total: $0</h3>
+
+            <button type="submit">Confirmar pedido</button>
+
+        </form>
+
+        <!-- Comprobante que se muestra al registrar un pedido válido -->
+        <div id="ticket">
+            <h2>¡Pedido registrado!</h2>
+            <p>Tu número de turno es:</p>
+            <h1 id="numero"></h1>
+            <p id="informacion"></p>
+            <p id="totalTicket"></p>
+            <strong>¡No olvides tu turno!</strong>
+        </div>
+    </section>
+
+    <!-- Contadores de pedidos pendientes/entregados y listado de turnos -->
+    <section id="turnos">
+        <h2>Pedidos registrados</h2>
+
+        <p>Pedidos por entregar: <strong id="pendientes">0</strong></p>
+        <p>Pedidos entregados: <strong id="entregados">0</strong></p>
+
+        <div id="listaPedidos">
+            <p>Aún no hay pedidos registrados.</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- Pie de página -->
+<footer>
+    <p>Cafetería</p>
+    <p>¡Gracias por utilizar nuestro servicio!</p>
+</footer>
+
+<script>
+
+// Índice actual del carrusel de imágenes
+let indiceCarrusel = 0;
+
+// Muestra la diapositiva indicada y actualiza los puntos inferiores
+function mostrarDiapositiva(nuevoIndice) {
+    let diapositivas = document.getElementsByClassName("diapositiva");
+    let puntos = document.getElementsByClassName("punto");
+
+    if (nuevoIndice >= diapositivas.length) {
+        indiceCarrusel = 0;
+    } else if (nuevoIndice < 0) {
+        indiceCarrusel = diapositivas.length - 1;
+    } else {
+        indiceCarrusel = nuevoIndice;
+    }
+
+    for (let i = 0; i < diapositivas.length; i++) {
+        diapositivas[i].classList.remove("activa");
+        puntos[i].classList.remove("activo");
+    }
+
+    diapositivas[indiceCarrusel].classList.add("activa");
+    puntos[indiceCarrusel].classList.add("activo");
+}
+
+// Avanza o retrocede una imagen al hacer clic en las flechas
+function cambiarDiapositiva(paso) {
+    mostrarDiapositiva(indiceCarrusel + paso);
+}
+
+// Permite saltar directamente a una imagen al tocar un punto
+function irADiapositiva(indice) {
+    mostrarDiapositiva(indice);
+}
+
+// Cambia la imagen del carrusel automáticamente cada 4 segundos
+setInterval(function() {
+    cambiarDiapositiva(1);
+}, 4000);
+
+// Precios de los productos (la clave coincide con el id de cada input del menú)
+const precios = {
+    torta: 40,
+    hamburguesa: 50,
+    fruta: 20,
+    galletas: 20,
+    agua: 40,
+    jugo: 20
+};
+
+// Recupera el último número de turno guardado en el navegador (o inicia en 0)
+let turno = Number(localStorage.getItem("ultimoTurno")) || 0;
+
+// Recupera la lista de pedidos guardados en el navegador (o inicia vacía)
+let pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+
+// Suma las cantidades de cada producto por su precio y actualiza el total en pantalla
+function calcularTotal() {
+
+    let total = 0;
+
+    for(let producto in precios) {
+        let cantidad = Number(document.getElementById(producto).value) || 0;
+        cantidad = Math.max(0, Math.min(10, cantidad));
+
+        total += cantidad * precios[producto];
+    }
+
+    document.getElementById("total").textContent = "Total: $" + total;
+
+    return total;
+}
+
+// Recalcula el total cada vez que se modifica la cantidad de algún producto
+for(let producto in precios) {
+    document.getElementById(producto).addEventListener("input", calcularTotal);
+}
+
+// Valida, guarda y muestra el pedido al enviar el formulario
+document.getElementById("formulario").addEventListener("submit", function(evento) {
+
+    // Evita que la página se recargue al enviar el formulario
+    evento.preventDefault();
+
+    let total = calcularTotal();
+
+    let productos = [];
+
+    // Reúne los productos con cantidad mayor a 0
+    for(let producto in precios) {
+
+        let cantidad = Number(document.getElementById(producto).value) || 0;
+        cantidad = Math.max(0, Math.min(10, cantidad));
+
+        if(cantidad > 0) {
+            productos.push(cantidad + " " + producto);
+        }
+    }
+
+    // Impide confirmar si no se eligió ningún producto
+    if(productos.length === 0) {
+        alert("Selecciona al menos un alimento.");
+        return;
+    }
+
+    // Incrementa y guarda el consecutivo de turno
+    turno++;
+
+    localStorage.setItem("ultimoTurno", turno);
+
+    let nombre = document.getElementById("nombre").value;
+    let horario = document.getElementById("horario").value;
+
+    // Crea el objeto del pedido con turno formateado
+    let nuevoPedido = {
+        numero: "0" + String(turno).padStart(3, "0"),
+        nombre: nombre,
+        horario: horario,
+        productos: productos.join(", "),
+        total: total,
+        estado: "Pendiente"
+    };
+
+    // Agrega el pedido al arreglo y lo guarda en localStorage
+    pedidos.push(nuevoPedido);
+
+    localStorage.setItem("pedidos", JSON.stringify(pedidos));
+
+    // Rellena y hace visible el comprobante con el turno asignado
+    document.getElementById("numero").textContent = nuevoPedido.numero;
+
+    document.getElementById("informacion").textContent =
+        nombre + " - " + horario;
+
+    document.getElementById("totalTicket").textContent =
+        "Total: $" + total;
+
+    document.getElementById("ticket").style.display = "block";
+
+    // Restablece los campos del formulario y cantidades a cero
+    document.getElementById("formulario").reset();
+
+    for(let producto in precios) {
+        document.getElementById(producto).value = 0;
+    }
+
+    calcularTotal();
+
+    mostrarPedidos();
+
+});
+
+// Dibuja la lista de pedidos, actualiza contadores y permite marcar entregas
+function mostrarPedidos() {
+
+    let lista = document.getElementById("listaPedidos");
+
+    lista.innerHTML = "";
+
+    let pendientes = 0;
+    let entregados = 0;
+
+    pedidos.forEach(function(pedido, indice) {
+
+        let div = document.createElement("div");
+
+        div.className = "pedido";
+
+        let informacion = document.createElement("p");
+
+        informacion.textContent =
+            "Turno: " + pedido.numero +
+            " | Alumno: " + pedido.nombre +
+            " | Productos: " + pedido.productos +
+            " | Total: $" + pedido.total +
+            " | Estado: " + pedido.estado;
+
+        div.appendChild(informacion);
+
+        // Si el pedido está pendiente, agrega botón para cambiarlo a "Entregado"
+        if(pedido.estado === "Pendiente") {
+
+            pendientes++;
+
+            let boton = document.createElement("button");
+
+            boton.textContent = "Marcar como entregado";
+
+            boton.onclick = function() {
+
+                pedidos[indice].estado = "Entregado";
+
+                localStorage.setItem("pedidos", JSON.stringify(pedidos));
+
+                mostrarPedidos();
+            };
+
+            div.appendChild(boton);
+
+        } else {
+            entregados++;
+        }
+
+        lista.appendChild(div);
+
+    });
+
+    // Muestra mensaje si no hay pedidos guardados
+    if(pedidos.length === 0) {
+        lista.innerHTML = "<p>Aún no hay pedidos registrados.</p>";
+    }
+
+    // Actualiza los totales de pendientes y entregados
+    document.getElementById("pendientes").textContent = pendientes;
+
+    document.getElementById("entregados").textContent = entregados;
+}
+
+// Inicializa la vista de pedidos y el cálculo del total al cargar la página
+mostrarPedidos();
+
+calcularTotal();
+
+</script>
+
+</body>
+</html>
